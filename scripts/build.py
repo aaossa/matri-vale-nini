@@ -10,6 +10,9 @@ SOURCE_ASSETS = SOURCE / "assets"
 DIST = ROOT / "dist"
 DIST_ASSETS = DIST / "assets"
 
+PAYMENT_URL = "https://fintoc.me/matrivalenini"
+PAYMENT_URL_PLACEHOLDER = "{{PAYMENT_URL}}"
+
 
 def open_image(filename: str) -> Image.Image:
     with Image.open(SOURCE_ASSETS / filename) as image:
@@ -35,6 +38,12 @@ def crop_to_size(
     )
 
 
+def copy_site_file(filename: str) -> None:
+    content = (SOURCE / filename).read_text(encoding="utf-8")
+    content = content.replace(PAYMENT_URL_PLACEHOLDER, PAYMENT_URL)
+    (DIST / filename).write_text(content, encoding="utf-8")
+
+
 def save_webp(image: Image.Image, filename: str) -> None:
     image.save(
         DIST_ASSETS / filename,
@@ -50,7 +59,7 @@ def build() -> None:
     DIST_ASSETS.mkdir(parents=True)
 
     for filename in ("index.html", "regalos.html", "styles.css", "script.js", "regalos.js"):
-        shutil.copy2(SOURCE / filename, DIST / filename)
+        copy_site_file(filename)
     (DIST / ".nojekyll").touch()
 
     hero = open_image("portada-desenfoque.jpg")

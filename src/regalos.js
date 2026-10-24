@@ -1,10 +1,10 @@
-const PAYMENT_URL = "https://fintoc.me/aaossa";
+const PAYMENT_URL = "{{PAYMENT_URL}}";
 
 const gifts = [
-  { name: "La verdadera pizza en Nápoles", note: "Masa madre, albahaca fresca y una cerveza bien fría en el corazón de Italia.", category: "Aventuras", amount: 80000, icon: "pizza" },
+  { name: "La verdadera pizza en Nápoles", note: "Masa madre, albahaca fresca y un Aperol bien frío en el corazón de Italia.", category: "Aventuras", amount: 80000, icon: "pizza" },
   { name: "Ramen y sake en Tokio", note: "Perdernos entre los neones de Shinjuku para probar el mejor ramen de la ciudad.", category: "Aventuras", amount: 110000, icon: "ramen" },
   { name: "Buceo en San Andrés", note: "Sumergirnos en las aguas cristalinas del Mar de los 7 Colores para explorar sus arrecifes.", category: "Aventuras", amount: 140000, icon: "scuba" },
-  { name: "Brindis al atardecer en Santorini", note: "Cocteles y vino griego contemplando la famosa puesta de sol sobre las cúpulas azules de Oia.", category: "Momentos", amount: 160000, icon: "sunset" },
+  { name: "Brindis al atardecer en Santorini", note: "Cócteles y vino griego contemplando la famosa puesta de sol sobre las cúpulas azules de Oia.", category: "Momentos", amount: 160000, icon: "sunset" },
   { name: "Sesión de fotos en Nueva York", note: "Un fotógrafo local capturando nuestros mejores ángulos entre Central Park y Brooklyn.", category: "Momentos", amount: 180000, icon: "camera" },
   { name: "Cena romántica en la Torre Eiffel", note: "Un brindis con champaña y la mejor vista nocturna de las luces de París.", category: "Momentos", amount: 220000, icon: "champagne" },
 ];
