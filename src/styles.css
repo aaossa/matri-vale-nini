@@ -199,9 +199,10 @@ h2 em {
   justify-content: center;
   align-items: center;
   margin-bottom: 44px;
-  font-family: var(--serif);
-  font-size: clamp(18px, 2vw, 27px);
-  letter-spacing: .2em;
+  font-family: var(--sans);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+  letter-spacing: .13em;
   text-transform: uppercase;
 }
 .hero__line { width: 50px; height: 1px; background: rgba(255, 255, 255, .7); }
@@ -253,11 +254,20 @@ h2 em {
   text-align: center;
 }
 .intro__content h2 em { color: var(--coral); }
+.intro__content h2 .intro__years {
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: -.02em;
+}
 .intro__copy {
   max-width: 590px;
   margin: 0 auto 55px;
   font-size: 17px;
   line-height: 1.8;
+}
+.intro__copy em {
+  font-family: Georgia, serif;
+  font-style: italic;
 }
 .date-lockup {
   display: inline-flex;
@@ -269,8 +279,11 @@ h2 em {
   text-align: left;
 }
 .date-lockup__day {
-  font-family: var(--serif);
-  font-size: 72px;
+  font-family: var(--sans);
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: .9;
 }
 .date-lockup__text, .date-lockup__time {
   font-weight: 500;
@@ -505,9 +518,9 @@ h2 em {
   display: block;
   margin-bottom: 7px;
   color: var(--accent);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 27px;
-  font-weight: bold;
+  font-weight: 500;
   letter-spacing: .12em;
 }
 .timeline__dot {
@@ -515,25 +528,13 @@ h2 em {
   z-index: 1;
   grid-column: 2;
   grid-row: 1;
-  width: 24px;
-  height: 24px;
+  width: 14px;
+  height: 14px;
   margin: 0 auto;
-  background: var(--ink);
-  border: 2px solid var(--cream);
+  background: var(--cream);
+  border: 0;
   border-radius: 50%;
 }
-.timeline__dot::before,
-.timeline__dot::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  width: 7px;
-  height: 11px;
-  background: var(--cream);
-  border-radius: 7px 7px 0 0;
-}
-.timeline__dot::before { left: 5px; transform: rotate(-45deg); transform-origin: 0 100%; }
-.timeline__dot::after { right: 5px; transform: rotate(45deg); transform-origin: 100% 100%; }
 .timeline__icon {
   grid-column: 3;
   grid-row: 1;
@@ -705,32 +706,76 @@ h2 em {
 
 /* Gifts */
 .gifts {
-  display: grid;
-  grid-template-columns: .75fr 1.25fr;
-  gap: 7vw;
   color: var(--cream);
   background: var(--coral-dark);
 }
-.gifts__content { align-self: center; }
+.gifts__card {
+  --ribbon-shade: color-mix(in srgb, var(--accent) 68%, var(--coral-dark));
+  --band: 46px;
+  --band-x: 110px;
+  --band-y: 64px;
+  --bow: 190px;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 240, 215, .4);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--coral-dark) 86%, var(--coral));
+  box-shadow: 0 30px 60px rgba(70, 14, 8, .28);
+}
+.gifts__ribbon {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.gifts__ribbon::before,
+.gifts__ribbon::after {
+  content: "";
+  position: absolute;
+  box-shadow: 0 4px 14px rgba(70, 14, 8, .25);
+}
+.gifts__ribbon::before {
+  left: 0;
+  right: 0;
+  bottom: var(--band-y);
+  height: var(--band);
+  background: linear-gradient(180deg, var(--ribbon-shade), var(--accent) 30%, var(--cream) 50%, var(--accent) 70%, var(--ribbon-shade));
+}
+.gifts__ribbon::after {
+  top: 0;
+  bottom: 0;
+  left: var(--band-x);
+  width: var(--band);
+  background: linear-gradient(90deg, var(--ribbon-shade), var(--accent) 30%, var(--cream) 50%, var(--accent) 70%, var(--ribbon-shade));
+}
+.gifts__bow {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--bow) * -.24);
+  left: calc(var(--band-x) + var(--band) / 2 - var(--bow) / 2);
+  width: var(--bow);
+  overflow: visible;
+  filter: drop-shadow(0 8px 12px rgba(70, 14, 8, .35));
+  transform-origin: 50% 39%;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  pointer-events: none;
+}
+.gifts__bow .ribbon-stop--shade { stop-color: var(--ribbon-shade); }
+.gifts__bow .ribbon-stop--base { stop-color: var(--accent); }
+.gifts__bow .ribbon-stop--light { stop-color: var(--cream); }
+.gifts__bow-loop { fill: url(#bow-loop); }
+.gifts__bow-tail { fill: url(#bow-tail); }
+.gifts__bow-fold { fill: var(--ribbon-shade); opacity: .85; }
+.gifts__bow-knot { fill: var(--accent); stroke: var(--ribbon-shade); stroke-width: 2; }
+.gifts__bow path { stroke: var(--ribbon-shade); stroke-width: 1; stroke-linejoin: round; }
+.gifts__content {
+  position: relative;
+  padding: 90px 70px calc(var(--band-y) + var(--band) + 56px) calc(var(--band-x) + var(--band) + 80px);
+}
 .gifts__content h2 { font-size: clamp(48px, 5vw, 78px); }
 .gifts__content p:not(.eyebrow) { max-width: 430px; line-height: 1.8; }
-.gift-options { display: grid; grid-template-columns: repeat(2, 1fr); }
-.gift-card {
-  position: relative;
-  display: flex;
-  min-height: 430px;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 28px 22px;
-  border: 1px solid rgba(241,234,220,.55);
-  transition: .35s ease;
-}
-.gift-card + .gift-card { border-left: 0; }
-.gift-card__icon { position: absolute; top: 55px; left: 50%; font-family: var(--serif); font-size: 55px; transform: translateX(-50%); }
-.gift-card__icon svg { display: block; width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.gift-card small { margin-bottom: 10px; font-size: 8px; letter-spacing: .16em; text-transform: uppercase; }
-.gift-card h3 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.2; }
-.gift-card__arrow { position: absolute; right: 20px; bottom: 25px; font-size: 18px; }
 .gifts__content .button { margin-top: 12px; }
 .button--cream { color: var(--cream); background: transparent; }
 .button--cream:hover { color: var(--coral-dark); background: var(--cream); }
@@ -1027,9 +1072,8 @@ h2 em {
   .details__map { min-height: 400px; }
   .details__map iframe { min-height: 400px; }
   .music { grid-template-columns: .85fr 1.15fr; gap: 6vw; }
-  .gifts { grid-template-columns: 1fr; }
-  .gifts__content { max-width: 620px; }
-  .gift-card { min-height: 340px; }
+  .gifts__card { --band: 34px; --band-x: 60px; --band-y: 48px; --bow: 150px; }
+  .gifts__content { padding: 80px 44px calc(var(--band-y) + var(--band) + 48px) calc(var(--band-x) + var(--band) + 50px); }
   .rsvp { grid-template-columns: 1fr 1fr; }
   .registry-hero { min-height: 0; padding-bottom: 220px; }
   .registry-hero__stamp { bottom: 50px; width: 120px; height: 120px; }
@@ -1077,7 +1121,7 @@ h2 em {
   }
   .hero__content { left: 14px; right: 14px; }
   .hero__title { font-size: clamp(70px, 25vw, 110px); }
-  .hero__meta { gap: 10px; font-size: 11px; letter-spacing: .15em; }
+  .hero__meta { gap: 10px; font-size: 18px; letter-spacing: .12em; }
   .hero__line { width: 22px; }
   h2 { font-size: clamp(48px, 17vw, 78px); }
   .section { padding: 100px 24px; }
@@ -1135,12 +1179,9 @@ h2 em {
   .timeline__dot {
     grid-column: 1;
     grid-row: 1;
-    width: 20px;
-    height: 20px;
+    width: 12px;
+    height: 12px;
   }
-  .timeline__dot::before, .timeline__dot::after { top: 6px; }
-  .timeline__dot::before { left: 3px; }
-  .timeline__dot::after { right: 3px; }
   .timeline__icon,
   .timeline li:nth-child(even) .timeline__icon {
     grid-column: 3;
@@ -1153,9 +1194,9 @@ h2 em {
   .music__vinyl-wrap { width: 80vw; order: 2; }
   .music__content { order: 1; }
   .info__grid { grid-template-columns: 1fr; }
-  .gift-options { grid-template-columns: 1fr; }
-  .gift-card { min-height: 260px; }
-  .gift-card + .gift-card { border-top: 0; border-left: 1px solid rgba(241,234,220,.55); }
+  .gifts__card { --band: 22px; --band-x: 22px; --band-y: 26px; --bow: 112px; border-radius: 18px; }
+  .gifts__content { padding: 82px 22px calc(var(--band-y) + var(--band) + 36px) calc(var(--band-x) + var(--band) + 22px); }
+  .gifts__content .button { gap: 16px; padding: 16px; }
   .rsvp { grid-template-columns: 1fr; }
   .rsvp__photo { min-height: 55vh; }
   .rsvp__panel { min-height: 560px; padding: 70px 28px; }
@@ -1270,7 +1311,7 @@ h2 em {
 }
 
 @media (hover: hover) {
-  .gift-card:hover { color: var(--ink); background: var(--accent); transform: translateY(-8px); }
+  .gifts__card:hover .gifts__bow { transform: rotate(-5deg) scale(1.04); }
   .chip:not(.is-active):hover { background: rgba(36, 109, 159, .08); }
   .ticket.is-visible:hover { transform: translateY(-8px); box-shadow: 0 28px 50px rgba(23, 59, 50, .18); }
   .ticket:hover .ticket__icon { transform: translateY(-4px) rotate(-4deg); }
